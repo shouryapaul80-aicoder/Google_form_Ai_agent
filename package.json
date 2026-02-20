@@ -1,0 +1,16 @@
+{
+  "name": "google-form-ai-autofill",
+  "version": "1.0.0",
+  "description": "Single-user Google Form autofill app with optional OpenAI mapping",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "start:dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "openai": "^4.57.0"
+  }
+}

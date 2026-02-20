@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Google Form AI Autofill</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Google Form AI Autofill</h1>
+      <p class="sub">Single-user helper for mapping resume data to Google Forms.</p>
+
+      <section class="card grid">
+        <label>
+          API base URL
+          <input id="apiBase" placeholder="http://localhost:3000" />
+        </label>
+        <label>
+          Google Form URL
+          <input id="formUrl" placeholder="https://docs.google.com/forms/..." />
+        </label>
+        <label>
+          Resume file (PDF / TXT)
+          <input id="resumeFile" type="file" accept=".pdf,.txt,.text" />
+        </label>
+        <label>
+          Local encryption passphrase (optional)
+          <input id="passphrase" type="password" placeholder="Used only in-browser" />
+        </label>
+      </section>
+
+      <section class="actions">
+        <button id="fetchFormBtn">Fetch form</button>
+        <button id="scanResumeBtn">Scan resume</button>
+        <button id="mapPreviewBtn">Map & preview</button>
+        <button id="submitApprovedBtn">Submit approved</button>
+        <button id="submitFlaggedBtn">Mark answered & submit flagged</button>
+        <button id="saveReuseBtn">Save for reuse</button>
+      </section>
+
+      <section class="card">
+        <h2>Status</h2>
+        <pre id="statusBox">Ready.</pre>
+      </section>
+
+      <section class="card">
+        <h2>Question mapping preview</h2>
+        <div id="mappingTable"></div>
+      </section>
+
+      <section class="card two-col">
+        <div>
+          <h2>Flagged (subjective/manual)</h2>
+          <div id="flaggedList"></div>
+        </div>
+        <div>
+          <h2>Attempt history</h2>
+          <div id="historyList"></div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
